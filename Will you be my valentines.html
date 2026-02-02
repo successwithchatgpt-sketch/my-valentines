@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bubu Rani ❤️ My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide {
+      display: none;
+      max-width: 900px;
+      padding: 40px;
+      animation: fade 1s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.4rem;
+      line-height: 1.7;
+    }
+
+    img {
+      width: 260px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      margin: 25px 0;
+    }
+
+    .nav {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    .next {
+      background: white;
+      color: #ff4b7d;
+    }
+
+    .back {
+      background: rgba(255,255,255,0.3);
+      color: white;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff4b7d;
+    }
+
+    #noBtn {
+      position: absolute;
+      background: rgba(255,255,255,0.3);
+      color: white;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://music.youtube.com/watch?v=KrJ5c-Egz-U&si=NQgR5r72VZdJ4yzK" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" id="musicToggle">▶ Play Music</div>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <h1>Hey Bubu Rani ❤️</h1>
+  <p>
+    This is not just a page.  
+    It’s a little story… about *us*.
+  </p>
+  <div class="nav">
+    <button class="next">Next ➜</button>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <img src="https://media1.tenor.com/m/cVzKULzKpVgAAAAC/bubu-dudu-images-bubu-dudu-love.gif">
+  <p>
+    This moment reminds me why I smile a little more these days.
+  </p>
+  <div class="nav">
+    <button class="back">← Back</button>
+    <button class="next">Next ➜</button>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <img src="https://wallpaperaccess.com/full/9471686.jpg">
+  <p>
+    With you, even silence feels comforting.
+  </p>
+  <div class="nav">
+    <button class="back">← Back</button>
+    <button class="next">Next ➜</button>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <img src="https://media.tenor.com/TwkVSDkjf1MAAAAj/dudu-bubu-raining.gif">
+  <p>
+    You make ordinary moments feel unforgettable.
+  </p>
+  <div class="nav">
+    <button class="back">← Back</button>
+    <button class="next">Next ➜</button>
+  </div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+  <h1>Bubu Rani 💖</h1>
+  <p>Will you be my Valentine?</p>
+  <br>
+  <button id="yesBtn">Yes, always 😘</button>
+  <button id="noBtn">No 🙃</button>
+</div>
+
+<!-- Final -->
+<div class="slide">
+  <h1>💘 SHE SAID YES 💘</h1>
+  <p>
+    You are my favorite person, my Valentine,  
+    and my forever choice ❤️
+  </p>
+</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  let index = 0;
+
+  function showSlide(i) {
+    slides[index].classList.remove("active");
+    index = i;
+    slides[index].classList.add("active");
+  }
+
+  document.querySelectorAll(".next").forEach(btn =>
+    btn.onclick = () => showSlide(index + 1)
+  );
+
+  document.querySelectorAll(".back").forEach(btn =>
+    btn.onclick = () => showSlide(index - 1)
+  );
+
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  if (noBtn) {
+    noBtn.onmouseover = () => {
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    };
+  }
+
+  if (yesBtn) {
+    yesBtn.onclick = () => showSlide(slides.length - 1);
+  }
+
+  const music = document.getElementById("music");
+  const toggle = document.getElementById("musicToggle");
+
+  toggle.onclick = () => {
+    if (music.paused) {
+      music.play();
+      toggle.textContent = "⏸ Pause Music";
+    } else {
+      music.pause();
+      toggle.textContent = "▶ Play Music";
+    }
+  };
+
+  function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }
+
+  setInterval(heart, 300);
+</script>
+
+</body>
+</html>
